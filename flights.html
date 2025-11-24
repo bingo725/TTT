@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TravelMate - ค้นหาเที่ยวบิน</title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="flights.css">
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="logo">✈️ TravelMate</div>
+    <nav>
+      <a href="index.html">หน้าแรก</a>
+      <a href="flights.html" class="active">เที่ยวบิน</a>
+      <a href="booking.html">จองตั๋ว</a>
+      <a href="contact.html">ติดต่อเรา</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="search-section">
+      <h1>ค้นหาเที่ยวบิน</h1>
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="ค้นหา เช่น กรุงเทพ, เชียงใหม่, TM101">
+        <label>ขาไป:</label>
+        <input type="date" id="departDate">
+        <label>ขากลับ:</label>
+        <input type="date" id="returnDate">
+
+        <select id="airlineFilter">
+          <option value="">สายการบินทั้งหมด</option>
+          <option value="TravelMate Air">TravelMate Air</option>
+          <option value="SkyThai">SkyThai</option>
+          <option value="AeroSmile">AeroSmile</option>
+        </select>
+
+        <select id="statusFilter">
+          <option value="">สถานะทั้งหมด</option>
+          <option value="ตรงเวลา">ตรงเวลา</option>
+          <option value="ล่าช้า">ล่าช้า</option>
+          <option value="ยกเลิก">ยกเลิก</option>
+        </select>
+
+        <button id="searchBtn">ค้นหา</button>
+        <button id="resetBtn" class="secondary">ล้างข้อมูล</button>
+      </div>
+    </section>
+
+    <section class="flights-section">
+      <table id="flightsTable">
+        <thead>
+          <tr>
+            <th>วันที่ออกบิน</th>
+            <th>เที่ยวบิน</th>
+            <th>สายการบิน</th>
+            <th>ต้นทาง</th>
+            <th>ปลายทาง</th>
+            <th>เวลาออก</th>
+            <th>เวลาถึง</th>
+            <th>ราคา</th>
+            <th>สถานะ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>2025-11-15</td>
+            <td>TM101</td>
+            <td>TravelMate Air</td>
+            <td>กรุงเทพ</td>
+            <td>เชียงใหม่</td>
+            <td>08:30</td>
+            <td>09:45</td>
+            <td>1,200 ฿</td>
+            <td>ตรงเวลา</td>
+          </tr>
+          <tr>
+            <td>2025-11-15</td>
+            <td>TM205</td>
+            <td>SkyThai</td>
+            <td>กรุงเทพ</td>
+            <td>ภูเก็ต</td>
+            <td>10:00</td>
+            <td>11:20</td>
+            <td>1,800 ฿</td>
+            <td>ล่าช้า</td>
+          </tr>
+          <tr>
+            <td>2025-11-16</td>
+            <td>TM301</td>
+            <td>AeroSmile</td>
+            <td>เชียงใหม่</td>
+            <td>กรุงเทพ</td>
+            <td>12:15</td>
+            <td>13:30</td>
+            <td>1,400 ฿</td>
+            <td>ตรงเวลา</td>
+          </tr>
+          <tr>
+            <td>2025-11-16</td>
+            <td>TM404</td>
+            <td>TravelMate Air</td>
+            <td>กรุงเทพ</td>
+            <td>โคราช</td>
+            <td>14:30</td>
+            <td>15:20</td>
+            <td>900 ฿</td>
+            <td>ตรงเวลา</td>
+          </tr>
+          <tr>
+            <td>2025-11-17</td>
+            <td>TM509</td>
+            <td>SkyThai</td>
+            <td>กรุงเทพ</td>
+            <td>เชียงราย</td>
+            <td>16:45</td>
+            <td>18:10</td>
+            <td>1,600 ฿</td>
+            <td>ยกเลิก</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 TravelMate | วางแผนการเดินทางของคุณได้ที่นี่</p>
+  </footer>
+
+  <script src="flights.js"></script>
+</body>
+</html>

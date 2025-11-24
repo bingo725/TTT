@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | TravelMate</title>
+  <link rel="stylesheet" href="contact.css">
+</head>
+<body>
+  <!-- Header -->
+  <header id="main-header"></header>
+
+  <!-- Contact Section -->
+  <section class="contact">
+    <h2>ติดต่อเรา</h2>
+    <p>กรุณากรอกแบบฟอร์มด้านล่าง เราจะติดต่อกลับโดยเร็วที่สุด</p>
+
+    <form id="contact-form">
+      <label for="name">ชื่อ</label>
+      <input type="text" id="name" name="name" placeholder="ชื่อของคุณ" required>
+
+      <label for="email">อีเมล</label>
+      <input type="email" id="email" name="email" placeholder="example@email.com" required>
+
+      <label for="message">ข้อความ</label>
+      <textarea id="message" name="message" rows="5" placeholder="พิมพ์ข้อความของคุณที่นี่..." required></textarea>
+
+      <button type="submit" class="btn">ส่งข้อความ</button>
+    </form>
+
+    <p id="form-status"></p>
+  </section>
+
+  <!-- Footer -->
+  <footer id="main-footer"></footer>
+
+  <script src="contact.js"></script>
+</body>
+</html>
