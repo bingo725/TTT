@@ -1,0 +1,32 @@
+[
+  {
+    "date": "2025-11-15",
+    "flight": "TM101",
+    "airline": "TravelMate Air",
+    "from": "กรุงเทพ",
+    "to": "เชียงใหม่",
+    "departTime": "08:30",
+    "arrivalTime": "09:45",
+    "price": 1200
+  },
+  {
+    "date": "2025-11-15",
+    "flight": "TM205",
+    "airline": "SkyThai",
+    "from": "กรุงเทพ",
+    "to": "ภูเก็ต",
+    "departTime": "10:00",
+    "arrivalTime": "11:20",
+    "price": 1800
+  },
+  {
+    "date": "2025-11-16",
+    "flight": "TM301",
+    "airline": "AeroSmile",
+    "from": "เชียงใหม่",
+    "to": "กรุงเทพ",
+    "departTime": "12:15",
+    "arrivalTime": "13:30",
+    "price": 1400
+  }
+]

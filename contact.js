@@ -1,33 +1,26 @@
-document.addEventListener("DOMContentLoaded", () => {
-  const header = document.getElementById("main-header");
-  const footer = document.getElementById("main-footer");
+// contact.js
 
-  if (header) {
-    header.innerHTML = `
-      <nav>
-        <ul>
-          <li><a href="index.html">หน้าแรก</a></li>
-          <li><a href="flights.html">เที่ยวบิน</a></li>
-          <li><a href="booking.html">จองตั๋ว</a></li>
-          <li><a href="contact-us.html">ติดต่อเรา</a></li>
-        </ul>
-      </nav>
-    `;
+const form = document.getElementById("contact-form");
+const status = document.getElementById("form-status");
+
+form.addEventListener("submit", function (e) {
+  e.preventDefault(); // ป้องกันหน้ารีเฟรช
+
+  // เก็บค่าจาก form
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const message = document.getElementById("message").value.trim();
+
+  if (!name || !email || !message) {
+    status.textContent = "กรุณากรอกข้อมูลให้ครบทุกช่อง";
+    status.style.color = "red";
+    return;
   }
 
-  if (footer) {
-    footer.innerHTML = `<p>© 2025 TravelMate. Your Journey, Our Mission.</p>`;
-  }
+  // ตัวอย่างส่งข้อมูล (ตอนนี้เป็นแค่การแสดงผล)
+  status.textContent = `ขอบคุณ ${name}! เราได้รับข้อความของคุณแล้ว.`;
+  status.style.color = "green";
 
-  const form = document.getElementById("contact-form");
-  const status = document.getElementById("form-status");
-
-  if (form) {
-    form.addEventListener("submit", function(e) {
-      e.preventDefault();
-      status.textContent = "ส่งข้อความเรียบร้อย! เราจะติดต่อกลับโดยเร็วที่สุด.";
-      status.style.color = "green";
-      form.reset();
-    });
-  }
+  // ล้างค่า form
+  form.reset();
 });
