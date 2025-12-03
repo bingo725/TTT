@@ -1,0 +1,101 @@
+body {
+  font-family: "Prompt", sans-serif;
+  background: #f5f8ff;
+  margin: 0;
+}
+
+/* Header */
+header {
+  background-color: #004aad;
+  color: white;
+  padding: 15px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header .logo {
+  font-weight: 600;
+  font-size: 22px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 10px;
+}
+
+nav a.active {
+  text-decoration: underline;
+}
+
+footer {
+  text-align: center;
+  background-color: #004aad;
+  color: white;
+  padding: 15px;
+  margin-top: 40px;
+}
+
+/* Register Section */
+.register-section {
+  max-width: 500px;
+  margin: 40px auto;
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.register-section h1 {
+  text-align: center;
+  color: #004aad;
+  margin-bottom: 25px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  margin-bottom: 5px;
+  font-weight: 500;
+}
+
+input {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+  font-family: "Prompt", sans-serif;
+}
+
+input:focus {
+  border-color: #004aad;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(0,74,173,0.2);
+}
+
+.btn {
+  background-color: #004aad;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  width: 100%;
+  font-size: 16px;
+  margin-top: 10px;
+}
+
+.btn:hover {
+  background-color: #0060ff;
+}
+
+#statusMsg {
+  margin-top: 10px;
+  text-align: center;
+  font-weight: 500;
+}

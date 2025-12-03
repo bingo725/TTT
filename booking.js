@@ -1,81 +1,115 @@
-// ----------------- Booking to Payment -----------------
-const nextBtn = document.getElementById("nextBtn");
-const bookingForm = document.getElementById("bookingForm");
-const paymentSection = document.getElementById("paymentSection");
+// ----------------- LOAD FLIGHTS JSON -----------------
+let flightsData = [];
 
-nextBtn.addEventListener("click", () => {
-  if (bookingForm.checkValidity()) {
-    bookingForm.classList.add("hidden");
-    paymentSection.classList.remove("hidden");
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  } else {
-    bookingForm.reportValidity();
+fetch("flights.json")
+  .then(r => r.json())
+  .then(data => {
+    flightsData = data;
+    filterFlights();     // โหลดเที่ยวบินอัตโนมัติ
+    updateTotalPrice();  // คำนวณราคาเมื่อเปิดหน้า
+  });
+
+// ----------------- ELEMENTS -----------------
+const fromInput = document.getElementById("from");
+const toInput = document.getElementById("to");
+const departInput = document.getElementById("depart");
+const flightOptions = document.getElementById("flightOptions");
+const passengerInput = document.getElementById("passenger");
+const totalPriceInput = document.getElementById("totalPrice");
+
+const summaryBox = document.getElementById("summaryBox");
+const summary = document.getElementById("summary");
+
+const selected = JSON.parse(localStorage.getItem("selectedFlight"));
+
+// ----------------- SHOW SUMMARY IF SELECTED -----------------
+if (selected) {
+  fromInput.value = selected.from;
+  toInput.value = selected.to;
+  departInput.value = selected.date;
+
+  summaryBox.style.display = "block";
+  summary.innerHTML = `
+    <p><strong>${selected.flight} - ${selected.airline}</strong></p>
+    <p>${selected.from} → ${selected.to}</p>
+    <p>วันที่เดินทาง: ${selected.date}</p>
+    <p>เวลา: ${selected.departTime} - ${selected.arrivalTime}</p>
+    <p>ราคา: ${selected.price} ฿</p>
+    <p class="status">${selected.status}</p>
+    <p>ความเร็ว: ${selected.speed} km/h</p>
+  `;
+}
+
+// ----------------- FILTER FLIGHTS -----------------
+function filterFlights() {
+  if (!fromInput.value || !toInput.value || !departInput.value) return;
+
+  const list = flightsData.filter(f =>
+    f.from === fromInput.value &&
+    f.to === toInput.value &&
+    f.date === departInput.value
+  );
+
+  flightOptions.innerHTML = "";
+
+  if (list.length === 0) {
+    flightOptions.innerHTML = `<option>ไม่มีเที่ยวบินในวันดังกล่าว</option>`;
+    return;
   }
+
+  list.forEach(f => {
+    const opt = document.createElement("option");
+    opt.value = f.flight;
+    opt.textContent = `${f.flight} | ${f.airline} | ${f.departTime} - ${f.arrivalTime} | ${f.price}฿`;
+    flightOptions.appendChild(opt);
+  });
+
+  if (selected) flightOptions.value = selected.flight;
+}
+
+// ----------------- GET PRICE -----------------
+function getSelectedFlightPrice() {
+  const code = flightOptions.value;
+  const flight = flightsData.find(f => f.flight === code);
+  return flight ? Number(flight.price) : 0;
+}
+
+// ----------------- UPDATE TOTAL PRICE -----------------
+function updateTotalPrice() {
+  const price = getSelectedFlightPrice();
+  const p = Number(passengerInput.value);
+  totalPriceInput.value = `${price * p} บาท`;
+}
+
+// ----------------- EVENT LISTENERS -----------------
+fromInput.addEventListener("change", filterFlights);
+toInput.addEventListener("change", filterFlights);
+departInput.addEventListener("change", filterFlights);
+
+flightOptions.addEventListener("change", updateTotalPrice);
+passengerInput.addEventListener("input", updateTotalPrice);
+
+// ----------------- BOOKING → PAYMENT -----------------
+document.getElementById("nextBtn").addEventListener("click", () => {
+  if (!bookingForm.checkValidity()) return bookingForm.reportValidity();
+
+  bookingSection.classList.add("hidden");
+  paymentSection.classList.remove("hidden");
 });
 
-// ----------------- Payment method toggle -----------------
+// ----------------- PAYMENT FORMS -----------------
 const paymentMethod = document.getElementById("paymentMethod");
 const paymentForms = document.querySelectorAll(".paymentForm");
 
 paymentMethod.addEventListener("change", () => {
   paymentForms.forEach(f => f.classList.add("hidden"));
-  if (paymentMethod.value === "card") document.getElementById("cardForm").classList.remove("hidden");
-  if (paymentMethod.value === "bank") document.getElementById("bankForm").classList.remove("hidden");
-  if (paymentMethod.value === "truemoney") document.getElementById("truemoneyForm").classList.remove("hidden");
+  document.getElementById(paymentMethod.value + "Form").classList.remove("hidden");
 });
 
-// ----------------- Success message -----------------
-paymentForms.forEach(form => {
-  form.addEventListener("submit", e => {
+paymentForms.forEach(f => {
+  f.addEventListener("submit", e => {
     e.preventDefault();
-    paymentForms.forEach(f => f.classList.add("hidden"));
+    paymentForms.forEach(ff => ff.classList.add("hidden"));
     document.getElementById("successMsg").classList.remove("hidden");
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 });
-
-// ----------------- Filter flights by departure -----------------
-const flightOptions = document.getElementById("flightOptions");
-const fromInput = document.getElementById("from");
-const toInput = document.getElementById("to");
-const departInput = document.getElementById("depart");
-
-let flightsData = [];
-
-// โหลดไฟล์ flights.json
-fetch('flights.json')
-  .then(res => res.json())
-  .then(data => flightsData = data)
-  .catch(err => console.error(err));
-
-function filterFlights() {
-  const from = fromInput.value.trim();
-  const to = toInput.value.trim();
-  const date = departInput.value;
-
-  flightOptions.innerHTML = "";
-
-  if (!from || !to || !date) {
-    flightOptions.innerHTML = `<option value="">กรุณาเลือกต้นทาง ปลายทาง และวันที่</option>`;
-    return;
-  }
-
-  const filtered = flightsData.filter(f =>
-    f.from === from && f.to === to && f.date === date
-  );
-
-  if (filtered.length === 0) {
-    flightOptions.innerHTML = `<option value="">ไม่มีเที่ยวบินตรง</option>`;
-  } else {
-    filtered.forEach(f => {
-      flightOptions.innerHTML += `<option value="${f.flight}">
-        ${f.flight} | ${f.airline} | ${f.departTime} - ${f.arrivalTime} | ราคา ${f.price} ฿
-      </option>`;
-    });
-  }
-}
-
-// เรียก filter ทุกครั้งที่ผู้ใช้เปลี่ยนค่า
-fromInput.addEventListener("change", filterFlights);
-toInput.addEventListener("change", filterFlights);
-departInput.addEventListener("change", filterFlights);

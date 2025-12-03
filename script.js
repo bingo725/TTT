@@ -1,24 +1,26 @@
-// โหลด Header และ Footer ให้ใช้ร่วมกันทุกหน้า
 document.addEventListener("DOMContentLoaded", () => {
-  const header = document.getElementById("main-header");
-  const footer = document.getElementById("main-footer");
 
+  // HEADER LOAD
+  const header = document.getElementById("main-header");
   if (header) {
     header.innerHTML = `
+      <div class="logo">✈️ TravelMate</div>
       <nav>
-        <ul>
-          <li><a href="index.html">หน้าแรก</a></li>
-          <li><a href="flights.html">เที่ยวบิน</a></li>
-          <li><a href="booking.html">จองตั๋ว</a></li>
-          <li><a href="contact.html">ติดต่อเรา</a></li>
-        </ul>
+        <a href="index.html">หน้าแรก</a>
+        <a href="flights.html">เที่ยวบิน</a>
+        <a href="booking.html">จองตั๋ว</a>
+        <a href="contact.html">ติดต่อเรา</a>
+        <a href="login.html" id="loginBtn">เข้าสู่ระบบ</a>
       </nav>
     `;
   }
 
+  // FOOTER LOAD
+  const footer = document.getElementById("main-footer");
   if (footer) {
     footer.innerHTML = `
-      <p>© 2025 TravelMate. Your Journey, Our Mission.</p>
+      <p>© 2025 TravelMate | วางแผนการเดินทางของคุณได้ที่นี่</p>
     `;
   }
+
 });

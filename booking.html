@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TravelMate - จองตั๋ว</title>
+  <title>TravelMate - จองเที่ยวบิน</title>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="booking.css">
 </head>
@@ -16,46 +16,62 @@
     <a href="flights.html">เที่ยวบิน</a>
     <a href="booking.html" class="active">จองตั๋ว</a>
     <a href="contact.html">ติดต่อเรา</a>
+    <a href="login.html" id="loginBtn">เข้าสู่ระบบ</a>
   </nav>
 </header>
 
 <main class="container">
-  <!-- Booking Section -->
-  <section class="booking-section">
+
+  <!-- 🟦 SUMMARY BOX (หลังมาจากหน้า flights) -->
+  <section class="summary-box" id="summaryBox" style="display:none;">
+    <h2>ข้อมูลเที่ยวบินที่คุณเลือก</h2>
+    <div id="summary"></div>
+  </section>
+
+  <!-- 🟩 BOOKING FORM -->
+  <section class="booking-section" id="bookingSection">
     <h2>รายละเอียดการจอง</h2>
+
     <form id="bookingForm">
+
       <div class="form-group">
-  <label>ต้นทาง</label>
-  <input type="text" id="from" placeholder="กรุงเทพ (BKK)" required>
-</div>
+        <label>ต้นทาง</label>
+        <input type="text" id="from" required>
+      </div>
 
-<div class="form-group">
-  <label>ปลายทาง</label>
-  <input type="text" id="to" placeholder="เชียงใหม่ (CNX)" required>
-</div>
+      <div class="form-group">
+        <label>ปลายทาง</label>
+        <input type="text" id="to" required>
+      </div>
 
-<div class="form-group">
-  <label>วันที่ออกเดินทาง</label>
-  <input type="date" id="depart" required>
-</div>
+      <div class="form-group">
+        <label>วันที่เดินทาง</label>
+        <input type="date" id="depart" required>
+      </div>
 
-<div class="form-group">
-  <label>เที่ยวบินขาไป</label>
-  <select id="flightOptions">
-    <option value="">กรุณาเลือกต้นทาง ปลายทาง และวันที่</option>
-  </select>
-</div>
+      <div class="form-group">
+        <label>เที่ยวบินที่มีให้เลือก</label>
+        <select id="flightOptions">
+          <option value="">กรุณากรอกข้อมูลด้านบน</option>
+        </select>
+      </div>
+
       <div class="form-group">
         <label>จำนวนผู้โดยสาร</label>
         <input type="number" id="passenger" min="1" max="10" value="1">
       </div>
+<div class="form-group">
+  <label>ราคารวม</label>
+  <input type="text" id="totalPrice" disabled value="0 บาท">
+</div>
       <button type="button" id="nextBtn">ดำเนินการต่อ</button>
     </form>
   </section>
 
-  <!-- Payment Section -->
+  <!-- 🟧 PAYMENT -->
   <section class="payment-section hidden" id="paymentSection">
     <h2>ชำระเงิน 💳</h2>
+
     <div class="form-group">
       <label>ช่องทางการชำระเงิน</label>
       <select id="paymentMethod">
@@ -65,43 +81,47 @@
       </select>
     </div>
 
+    <!-- CARD -->
     <form id="cardForm" class="paymentForm">
-      <div class="form-group"><label>ชื่อบนบัตร</label><input type="text" id="cardName" placeholder="NOAH K." required></div>
-      <div class="form-group"><label>หมายเลขบัตร</label><input type="text" id="cardNumber" maxlength="16" placeholder="1234 5678 9012 3456" required></div>
+      <div class="form-group"><label>ชื่อบนบัตร</label><input type="text" required></div>
+      <div class="form-group"><label>หมายเลขบัตร</label><input maxlength="16" required></div>
       <div class="form-row">
-        <div class="form-group small"><label>วันหมดอายุ</label><input type="text" id="cardExp" placeholder="MM/YY" maxlength="5" required></div>
-        <div class="form-group small"><label>CVV</label><input type="text" id="cardCVV" maxlength="3" required></div>
+        <div class="form-group small"><label>หมดอายุ</label><input maxlength="5" required></div>
+        <div class="form-group small"><label>CVV</label><input maxlength="3" required></div>
       </div>
       <button type="submit">ชำระเงิน</button>
     </form>
 
+    <!-- BANK -->
     <form id="bankForm" class="paymentForm hidden">
-      <div class="form-group"><label>เลือกแอปธนาคาร</label>
-        <select id="bankSelect" required>
+      <div class="form-group"><label>เลือกธนาคาร</label>
+        <select required>
           <option value="">-- เลือกธนาคาร --</option>
           <option>SCB Easy</option>
-          <option>Krungthai NEXT</option>
           <option>K PLUS</option>
-          <option>Bangkok Bank</option>
+          <option>Krungthai NEXT</option>
         </select>
       </div>
-      <div class="form-group"><label>หมายเลขบัญชีหรือเบอร์โทร</label><input type="text" placeholder="0812345678 หรือเลขบัญชี" required></div>
-      <button type="submit">ชำระเงินผ่านธนาคาร</button>
+      <div class="form-group"><label>หมายเลขบัญชี</label><input required></div>
+      <button type="submit">ยืนยันชำระเงิน</button>
     </form>
 
+    <!-- TRUE MONEY -->
     <form id="truemoneyForm" class="paymentForm hidden">
-      <div class="form-group"><label>เบอร์โทร TrueMoney</label><input type="text" id="tmPhone" maxlength="10" placeholder="0812345678" required></div>
-      <div class="form-group"><label>รหัส OTP (จำลอง)</label><input type="text" id="tmOTP" maxlength="6" placeholder="123456" required></div>
-      <button type="submit">ยืนยันการชำระเงิน</button>
+      <div class="form-group"><label>เบอร์มือถือ</label><input maxlength="10" required></div>
+      <div class="form-group"><label>รหัส OTP (จำลอง)</label><input maxlength="6" required></div>
+      <button type="submit">ยืนยัน</button>
     </form>
 
-    <div id="successMsg" class="hidden">✅ การชำระเงินสำเร็จ! ขอบคุณที่ใช้บริการ</div>
+    <div id="successMsg" class="hidden">✅ การชำระเงินสำเร็จ</div>
   </section>
+
 </main>
 
 <footer>
-  <p>© 2025 TravelMate | วางแผนการเดินทางของคุณได้ที่นี่</p>
+  <p>© 2025 TravelMate</p>
 </footer>
+
 <script src="booking.js"></script>
 </body>
 </html>

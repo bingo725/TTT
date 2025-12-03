@@ -5,8 +5,9 @@ body {
   color: #222;
 }
 
+/* Header */
 header {
-  background-color: #004aad;
+  background: #004aad;
   color: white;
   padding: 15px 40px;
   display: flex;
@@ -14,16 +15,10 @@ header {
   align-items: center;
 }
 
-header .logo {
-  font-weight: 600;
-  font-size: 22px;
-}
-
 nav a {
   color: white;
+  margin-left: 20px;
   text-decoration: none;
-  margin: 0 10px;
-  font-weight: 400;
 }
 
 nav a.active {
@@ -34,16 +29,13 @@ main {
   padding: 30px 10%;
 }
 
+/* Search Box */
 .search-section {
   background: white;
-  border-radius: 12px;
   padding: 20px;
+  border-radius: 12px;
   margin-bottom: 30px;
   box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-}
-
-.search-section h1 {
-  margin-bottom: 15px;
 }
 
 .search-bar {
@@ -53,16 +45,16 @@ main {
   align-items: center;
 }
 
-.search-bar input,
-.search-bar select {
+.search-bar input, .search-bar select {
   padding: 8px;
-  border-radius: 6px;
   border: 1px solid #ccc;
+  border-radius: 6px;
   min-width: 150px;
 }
 
+/* Button */
 button {
-  background-color: #007bff;
+  background: #007bff;
   color: white;
   border: none;
   padding: 8px 16px;
@@ -71,13 +63,10 @@ button {
 }
 
 button.secondary {
-  background-color: #6c757d;
+  background: #6c757d;
 }
 
-button:hover {
-  opacity: 0.9;
-}
-
+/* Table */
 table {
   width: 100%;
   border-collapse: collapse;
@@ -88,17 +77,53 @@ table {
 }
 
 th, td {
-  padding: 12px;
+  padding: 14px;
   text-align: center;
 }
 
 th {
-  background-color: #004aad;
+  background: #004aad;
   color: white;
 }
 
 tr:nth-child(even) {
-  background-color: #f1f5ff;
+  background: #f1f5ff;
+}
+
+/* Status Colors */
+.status {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.status.ontime {
+  background: #c8f7c5;
+  color: #256c1a;
+}
+
+.status.delay {
+  background: #ffe4b5;
+  color: #a05a00;
+}
+
+.status.full {
+  background: #ffc4c4;
+  color: #8d0000;
+}
+
+/* Book Button */
+.book-btn {
+  padding: 6px 15px;
+  background: #ff9800;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.book-btn:hover {
+  background: #e68a00;
 }
 
 footer {
