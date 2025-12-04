@@ -22,7 +22,7 @@ form.addEventListener("submit", function (e) {
   }
 
   // เก็บสถานะผู้ใช้ที่ล็อกอินอยู่
-  localStorage.setItem("currentUser", JSON.stringify({ username: user.username }));
+localStorage.setItem("user", JSON.stringify({ username: user.username }));
 
   statusMsg.textContent = "เข้าสู่ระบบสำเร็จ! กำลังไปหน้าแรก...";
   statusMsg.style.color = "green";

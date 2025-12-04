@@ -1,44 +1,44 @@
-// register.js
+document.addEventListener("DOMContentLoaded", () => {
 
-const form = document.getElementById("registerForm");
-const statusMsg = document.getElementById("statusMsg");
+  const form = document.getElementById("registerForm");
+  const statusText = document.getElementById("reg_status");
 
-form.addEventListener("submit", function (e) {
-  e.preventDefault();
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
 
-  const username = document.getElementById("username").value.trim();
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value.trim();
+    const username = document.getElementById("reg_username").value.trim();
+    const email = document.getElementById("reg_email").value.trim();
+    const password = document.getElementById("reg_password").value.trim();
 
-  // โหลด users เดิม
-  let users = JSON.parse(localStorage.getItem("users")) || [];
+    // โหลด users ทั้งหมดจาก localStorage
+    let users = JSON.parse(localStorage.getItem("users")) || [];
 
-  // เช็ค username ซ้ำ
-  const exist = users.find(u => u.username === username);
-  if (exist) {
-    statusMsg.textContent = "ชื่อผู้ใช้นี้ถูกใช้แล้ว";
-    statusMsg.style.color = "red";
-    return;
-  }
+    // ตรวจสอบชื่อผู้ใช้ซ้ำ
+    const exists = users.find(u => u.username === username);
+    if (exists) {
+      statusText.style.color = "red";
+      statusText.textContent = "❌ ชื่อผู้ใช้นี้ถูกใช้แล้ว!";
+      return;
+    }
 
-  // เช็คความยาวรหัส
-  if (password.length < 6) {
-    statusMsg.textContent = "รหัสผ่านต้อง 6 ตัวขึ้นไป";
-    statusMsg.style.color = "red";
-    return;
-  }
+    // สร้างผู้ใช้ใหม่
+    const newUser = {
+      username,
+      email,
+      password
+    };
 
-  // บันทึก
-  const newUser = { username, email, password };
-  users.push(newUser);
+    users.push(newUser);
 
-  localStorage.setItem("users", JSON.stringify(users));
+    // บันทึกลง localStorage
+    localStorage.setItem("users", JSON.stringify(users));
 
-  statusMsg.textContent = "สมัครสมาชิกสำเร็จ! กำลังพาไปหน้าเข้าสู่ระบบ...";
-  statusMsg.style.color = "green";
+    statusText.style.color = "green";
+    statusText.textContent = "✔ สมัครสมาชิกสำเร็จ! กำลังนำไปยังหน้าเข้าสู่ระบบ...";
 
-  // หน่วง 1.5 วินาที แล้วไปหน้า login
-  setTimeout(() => {
-    window.location.href = "login.html";
-  }, 1500);
+    setTimeout(() => {
+      window.location.href = "login.html";
+    }, 1500);
+  });
+
 });

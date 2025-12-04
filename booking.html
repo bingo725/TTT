@@ -9,16 +9,13 @@
 </head>
 <body>
 
-<header>
+<header id="main-header">
   <div class="logo">✈️ TravelMate</div>
-  <nav>
-    <a href="index.html">หน้าแรก</a>
-    <a href="flights.html">เที่ยวบิน</a>
-    <a href="booking.html" class="active">จองตั๋ว</a>
-    <a href="contact.html">ติดต่อเรา</a>
-    <a href="login.html" id="loginBtn">เข้าสู่ระบบ</a>
-  </nav>
+  <nav></nav>   <!-- ✅ ต้องมี nav ว่าง ๆ -->
 </header>
+
+
+
 
 <main class="container">
 
@@ -93,35 +90,53 @@
     </form>
 
     <!-- BANK -->
-    <form id="bankForm" class="paymentForm hidden">
-      <div class="form-group"><label>เลือกธนาคาร</label>
-        <select required>
-          <option value="">-- เลือกธนาคาร --</option>
-          <option>SCB Easy</option>
-          <option>K PLUS</option>
-          <option>Krungthai NEXT</option>
-        </select>
-      </div>
-      <div class="form-group"><label>หมายเลขบัญชี</label><input required></div>
-      <button type="submit">ยืนยันชำระเงิน</button>
-    </form>
+    <!-- BANK -->
+<form id="bankForm" class="paymentForm hidden">
+  <div class="form-group"><label>เลือกธนาคาร</label>
+    <select required>
+      <option value="">เลือกธนาคาร</option>
+      <option>กสิกรไทย</option>
+      <option>ไทยพาณิชย์</option>
+      <option>กรุงไทย</option>
+      <option>กรุงเทพ</option>
+    </select>
+  </div>
+  <div class="form-group">
+    <label>หมายเลขอ้างอิง</label>
+    <input type="text" required placeholder="รหัสธุรกรรม">
+  </div>
+  <button type="submit">ชำระเงิน</button>
+</form>
 
-    <!-- TRUE MONEY -->
-    <form id="truemoneyForm" class="paymentForm hidden">
-      <div class="form-group"><label>เบอร์มือถือ</label><input maxlength="10" required></div>
-      <div class="form-group"><label>รหัส OTP (จำลอง)</label><input maxlength="6" required></div>
-      <button type="submit">ยืนยัน</button>
-    </form>
+<!-- TRUE MONEY -->
+<form id="truemoneyForm" class="paymentForm hidden">
+  <div class="form-group">
+    <label>เบอร์โทรศัพท์</label>
+    <input type="text" maxlength="10" required placeholder="0XXXXXXXXX">
+  </div>
+  <button type="submit">ยืนยันการชำระเงิน</button>
+</form>
 
-    <div id="successMsg" class="hidden">✅ การชำระเงินสำเร็จ</div>
-  </section>
+<!-- SUCCESS MESSAGE -->
+<div id="successMsg" class="hidden" style="
+  background:#e0ffe0; padding:20px; margin-top:20px;
+  border-left:5px solid green; text-align:center; border-radius:6px;">
+  <h2>🎉 การชำระเงินสำเร็จ!</h2>
+  <p>ขอบคุณที่ใช้บริการ TravelMate</p>
+  <a href="index.html" class="btn" 
+     style="display:inline-block; margin-top:10px; padding:10px 20px; background:#007bff; color:white; text-decoration:none; border-radius:5px;">
+     กลับหน้าแรก
+  </a>
+</div>
+
+</section> <!-- END PAYMENT SECTION -->
 
 </main>
 
 <footer>
-  <p>© 2025 TravelMate</p>
+  <p>© 2025 TravelMate | วางแผนการเดินทางของคุณได้ที่นี่</p>
 </footer>
-
+<script src="auth.js"></script>
 <script src="booking.js"></script>
 </body>
 </html>
