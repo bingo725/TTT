@@ -1,0 +1,178 @@
+/* =====================
+   GLOBAL STYLE
+===================== */
+body {
+  margin: 0;
+  font-family: "Prompt", sans-serif;
+  background: #f5f8ff;
+  color: #222;
+}
+
+/* =====================
+      HEADER
+===================== */
+header {
+  background: #004aad;
+  padding: 15px 40px;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+header .logo {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+nav a {
+  color: white;
+  margin: 0 12px;
+  text-decoration: none;
+  font-weight: 400;
+}
+
+nav a.active {
+  text-decoration: underline;
+}
+
+/* =====================
+       HERO
+===================== */
+.hero {
+  background: url("https://images.unsplash.com/photo-1506744038136-46273834b3fb") center/cover no-repeat;
+  height: 500px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+}
+
+.hero-text {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-text h1 {
+  font-size: 48px;
+  margin-bottom: 10px;
+}
+
+.hero-text p {
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+.btn {
+  background: #ff9800;
+  padding: 12px 30px;
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background: #e68900;
+}
+
+/* =====================
+   DESTINATIONS
+===================== */
+.destinations, .promo {
+  max-width: 1200px;
+  margin: 50px auto;
+  padding: 0 20px;
+}
+
+.destinations h2, .promo h2 {
+  text-align: center;
+  color: #004aad;
+  margin-bottom: 30px;
+}
+
+.destination-grid, .promo-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.destination-card, .promo-cards .card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  overflow: hidden;
+  text-align: center;
+}
+
+.destination-card img,
+.promo-cards img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.destination-card h3 {
+  color: #004aad;
+  margin: 10px 0 5px;
+}
+
+.destination-card p {
+  padding: 0 10px 15px;
+  color: #555;
+  font-size: 14px;
+}
+
+.promo-cards p {
+  padding: 10px;
+  color: #222;
+  font-size: 14px;
+}
+
+/* =====================
+       FOOTER
+===================== */
+footer {
+  margin-top: 40px;
+  background: #004aad;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+.user-menu {
+  display: inline-block;
+  position: relative;
+  margin-left: 15px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.user-menu .dropdown {
+  display: none;
+  position: absolute;
+  right: 0;
+  background: white;
+  padding: 10px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+}
+
+.user-menu:hover .dropdown {
+  display: block;
+}
+
+.user-menu a {
+  color: #333;
+  text-decoration: none;
+}

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TravelMate - ค้นหาเที่ยวบิน</title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="flights.css">
+</head>
+<body>
+
+<header id="main-header">
+  <div class="logo">✈️ TravelMate</div>
+  <nav></nav>   <!-- ✅ ต้องมี nav ว่าง ๆ -->
+</header>
+
+
+
+
+<main>
+
+  <!-- 🔍 Search Section -->
+  <section class="search-section">
+    <h1>ค้นหาเที่ยวบิน</h1>
+    <div class="search-bar">
+
+      <input type="text" id="searchInput" placeholder="ค้นหา เช่น กรุงเทพ, เชียงใหม่, TM101">
+
+      <label>วันที่เดินทาง:</label>
+      <input type="date" id="departDate">
+
+      <select id="airlineFilter">
+        <option value="">สายการบินทั้งหมด</option>
+        <option value="TravelMate Air">TravelMate Air</option>
+        <option value="SkyThai">SkyThai</option>
+        <option value="AeroSmile">AeroSmile</option>
+      </select>
+
+      <select id="statusFilter">
+        <option value="">สถานะทั้งหมด</option>
+        <option value="ontime">พร้อมเดินทาง</option>
+        <option value="delay">งดให้บริการ</option>
+        <option value="full">ที่นั่งเหลือน้อย</option>
+      </select>
+
+      <button id="searchBtn">ค้นหา</button>
+      <button id="resetBtn" class="secondary">ล้างข้อมูล</button>
+    </div>
+  </section>
+
+  <!-- ✈️ Flight Table -->
+  <section class="flights-section">
+    <table id="flightsTable">
+      <thead>
+        <tr>
+          <th>เที่ยวบิน</th>
+          <th>ต้นทาง → ปลายทาง</th>
+          <th>วันเดินทาง</th>
+          <th>เวลา</th>
+          <th>ราคา</th>
+          <th>สถานะ</th>
+          <th>ความเร็ว</th>
+          <th>จอง</th>
+        </tr>
+      </thead>
+      <tbody id="flight-body"></tbody>
+    </table>
+  </section>
+
+</main>
+
+<footer>
+  <p>© 2025 TravelMate | วางแผนการเดินทางของคุณได้ที่นี่</p>
+</footer>
+<script src="auth.js"></script>
+<script src="flights.js"></script>
+</body>
+</html>

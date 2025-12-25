@@ -1,0 +1,122 @@
+[
+  {
+    "date": "2025-11-15",
+    "flight": "TM101",
+    "airline": "TravelMate Air",
+    "from": "กรุงเทพ",
+    "to": "เชียงใหม่",
+    "departTime": "08:30",
+    "arrivalTime": "09:45",
+    "price": 1200,
+    "status": "พร้อมเดินทาง",
+    "speed": 780
+  },
+  {
+    "date": "2025-11-15",
+    "flight": "TM205",
+    "airline": "SkyThai",
+    "from": "กรุงเทพ",
+    "to": "ภูเก็ต",
+    "departTime": "10:00",
+    "arrivalTime": "11:20",
+    "price": 1800,
+    "status": "ที่นั่งเหลือน้อย",
+    "speed": 820
+  },
+  {
+    "date": "2025-11-16",
+    "flight": "TM301",
+    "airline": "AeroSmile",
+    "from": "เชียงใหม่",
+    "to": "กรุงเทพ",
+    "departTime": "12:15",
+    "arrivalTime": "13:30",
+    "price": 1400,
+    "status": "พร้อมเดินทาง",
+    "speed": 760
+  },
+  {
+    "date": "2025-11-16",
+    "flight": "TM412",
+    "airline": "SkyThai",
+    "from": "กรุงเทพ",
+    "to": "กระบี่",
+    "departTime": "14:00",
+    "arrivalTime": "15:20",
+    "price": 1750,
+    "status": "งดให้บริการ",
+    "speed": 800
+  },
+  {
+    "date": "2025-11-17",
+    "flight": "TM509",
+    "airline": "TravelMate Air",
+    "from": "ภูเก็ต",
+    "to": "กรุงเทพ",
+    "departTime": "09:00",
+    "arrivalTime": "10:20",
+    "price": 1600,
+    "status": "พร้อมเดินทาง",
+    "speed": 830
+  },
+  {
+    "date": "2025-11-17",
+    "flight": "TM622",
+    "airline": "AeroSmile",
+    "from": "กรุงเทพ",
+    "to": "เชียงราย",
+    "departTime": "11:45",
+    "arrivalTime": "13:00",
+    "price": 1500,
+    "status": "ที่นั่งเหลือน้อย",
+    "speed": 770
+  },
+  {
+    "date": "2025-11-18",
+    "flight": "TM733",
+    "airline": "SkyThai",
+    "from": "เชียงราย",
+    "to": "กรุงเทพ",
+    "departTime": "07:20",
+    "arrivalTime": "08:35",
+    "price": 1450,
+    "status": "พร้อมเดินทาง",
+    "speed": 790
+  },
+  {
+    "date": "2025-11-18",
+    "flight": "TM845",
+    "airline": "TravelMate Air",
+    "from": "กรุงเทพ",
+    "to": "หาดใหญ่",
+    "departTime": "13:10",
+    "arrivalTime": "15:00",
+    "price": 2100,
+    "status": "ที่นั่งเหลือน้อย",
+    "speed": 810
+  },
+  {
+    "date": "2025-11-18",
+    "flight": "TM906",
+    "airline": "AeroSmile",
+    "from": "หาดใหญ่",
+    "to": "กรุงเทพ",
+    "departTime": "17:30",
+    "arrivalTime": "19:10",
+    "price": 2050,
+    "status": "พร้อมเดินทาง",
+    "speed": 800
+  },
+  {
+    "date": "2025-11-19",
+    "flight": "TM1102",
+    "airline": "SkyThai",
+    "from": "กรุงเทพ",
+    "to": "อุดรธานี",
+    "departTime": "16:00",
+    "arrivalTime": "17:05",
+    "price": 1350,
+    "status": "งดให้บริการ",
+    "speed": 750
+  }
+]

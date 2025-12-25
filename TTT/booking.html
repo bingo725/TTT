@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TravelMate - จองเที่ยวบิน</title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="booking.css">
+</head>
+<body>
+
+<header id="main-header">
+  <div class="logo">✈️ TravelMate</div>
+  <nav></nav>   <!-- ✅ ต้องมี nav ว่าง ๆ -->
+</header>
+
+
+
+
+<main class="container">
+
+  <!-- 🟦 SUMMARY BOX (หลังมาจากหน้า flights) -->
+  <section class="summary-box" id="summaryBox" style="display:none;">
+    <h2>ข้อมูลเที่ยวบินที่คุณเลือก</h2>
+    <div id="summary"></div>
+  </section>
+
+  <!-- 🟩 BOOKING FORM -->
+  <section class="booking-section" id="bookingSection">
+    <h2>รายละเอียดการจอง</h2>
+
+    <form id="bookingForm">
+
+      <div class="form-group">
+        <label>ต้นทาง</label>
+        <input type="text" id="from" required>
+      </div>
+
+      <div class="form-group">
+        <label>ปลายทาง</label>
+        <input type="text" id="to" required>
+      </div>
+
+      <div class="form-group">
+        <label>วันที่เดินทาง</label>
+        <input type="date" id="depart" required>
+      </div>
+
+      <div class="form-group">
+        <label>เที่ยวบินที่มีให้เลือก</label>
+        <select id="flightOptions">
+          <option value="">กรุณากรอกข้อมูลด้านบน</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>จำนวนผู้โดยสาร</label>
+        <input type="number" id="passenger" min="1" max="10" value="1">
+      </div>
+<div class="form-group">
+  <label>ราคารวม</label>
+  <input type="text" id="totalPrice" disabled value="0 บาท">
+</div>
+      <button type="button" id="nextBtn">ดำเนินการต่อ</button>
+    </form>
+  </section>
+
+  <!-- 🟧 PAYMENT -->
+  <section class="payment-section hidden" id="paymentSection">
+    <h2>ชำระเงิน 💳</h2>
+
+    <div class="form-group">
+      <label>ช่องทางการชำระเงิน</label>
+      <select id="paymentMethod">
+        <option value="card">บัตรเครดิต / เดบิต</option>
+        <option value="bank">แอปธนาคาร</option>
+        <option value="truemoney">TrueMoney Wallet</option>
+      </select>
+    </div>
+
+    <!-- CARD -->
+    <form id="cardForm" class="paymentForm">
+      <div class="form-group"><label>ชื่อบนบัตร</label><input type="text" required></div>
+      <div class="form-group"><label>หมายเลขบัตร</label><input maxlength="16" required></div>
+      <div class="form-row">
+        <div class="form-group small"><label>หมดอายุ</label><input maxlength="5" required></div>
+        <div class="form-group small"><label>CVV</label><input maxlength="3" required></div>
+      </div>
+      <button type="submit">ชำระเงิน</button>
+    </form>
+
+    <!-- BANK -->
+    <!-- BANK -->
+<form id="bankForm" class="paymentForm hidden">
+  <div class="form-group"><label>เลือกธนาคาร</label>
+    <select required>
+      <option value="">เลือกธนาคาร</option>
+      <option>กสิกรไทย</option>
+      <option>ไทยพาณิชย์</option>
+      <option>กรุงไทย</option>
+      <option>กรุงเทพ</option>
+    </select>
+  </div>
+  <div class="form-group">
+    <label>หมายเลขอ้างอิง</label>
+    <input type="text" required placeholder="รหัสธุรกรรม">
+  </div>
+  <button type="submit">ชำระเงิน</button>
+</form>
+
+<!-- TRUE MONEY -->
+<form id="truemoneyForm" class="paymentForm hidden">
+  <div class="form-group">
+    <label>เบอร์โทรศัพท์</label>
+    <input type="text" maxlength="10" required placeholder="0XXXXXXXXX">
+  </div>
+  <button type="submit">ยืนยันการชำระเงิน</button>
+</form>
+
+<!-- SUCCESS MESSAGE -->
+<div id="successMsg" class="hidden" style="
+  background:#e0ffe0; padding:20px; margin-top:20px;
+  border-left:5px solid green; text-align:center; border-radius:6px;">
+  <h2>🎉 การชำระเงินสำเร็จ!</h2>
+  <p>ขอบคุณที่ใช้บริการ TravelMate</p>
+  <a href="index.html" class="btn" 
+     style="display:inline-block; margin-top:10px; padding:10px 20px; background:#007bff; color:white; text-decoration:none; border-radius:5px;">
+     กลับหน้าแรก
+  </a>
+</div>
+
+</section> <!-- END PAYMENT SECTION -->
+
+</main>
+
+<footer>
+  <p>© 2025 TravelMate | วางแผนการเดินทางของคุณได้ที่นี่</p>
+</footer>
+<script src="auth.js"></script>
+<script src="booking.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>เข้าสู่ระบบ - TravelMate</title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+<header id="main-header">
+  <div class="logo">✈️ TravelMate</div>
+  <nav></nav>   <!-- ✅ ต้องมี nav ว่าง ๆ -->
+</header>
+<script src="auth.js"></script>
+
+<section class="login-section">
+  <h1>เข้าสู่ระบบ</h1>
+
+  <form id="loginForm">
+    <div class="form-group">
+      <label>ชื่อผู้ใช้</label>
+      <input type="text" id="username" required placeholder="ชื่อผู้ใช้">
+    </div>
+
+    <div class="form-group">
+      <label>รหัสผ่าน</label>
+      <input type="password" id="password" required placeholder="รหัสผ่าน">
+    </div>
+
+    <button type="submit" class="btn">เข้าสู่ระบบ</button>
+    <p id="statusMsg"></p>
+
+    <p style="margin-top:15px; text-align:center;">
+      ยังไม่มีบัญชี? <a href="register.html">สมัครสมาชิก</a>
+    </p>
+  </form>
+</section>
+
+<footer>
+  <p>© 2025 TravelMate</p>
+</footer>
+<script src="auth.js"></script>
+<script src="login.js"></script>
+</body>
+</html>
